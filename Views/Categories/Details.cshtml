@@ -1,0 +1,44 @@
+@model Session02_MVC.DAL.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="card shadow-sm p-4 col-md-8 mx-auto">
+    <h2>Category Details</h2>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9 fw-bold">@Model.Name</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+
+        <dt class="col-sm-3">Created At</dt>
+        <dd class="col-sm-9">@Model.CreatedAt.ToString("g")</dd>
+
+        <dt class="col-sm-3">Associated Products</dt>
+        <dd class="col-sm-9">
+            @if (Model.Products.Any())
+            {
+                <ul class="list-group">
+                    @foreach (var prod in Model.Products)
+                    {
+                        <li class="list-group-item">@prod.Name - $@prod.Price.ToString("F2")</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">No products assigned to this category.</span>
+            }
+        </dd>
+    </dl>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

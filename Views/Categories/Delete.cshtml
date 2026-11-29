@@ -1,0 +1,27 @@
+@model Session02_MVC.DAL.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<div class="card border-danger shadow-sm p-4 col-md-8 mx-auto">
+    <h2 class="text-danger">Delete Category Confirmation</h2>
+    <p class="lead">Are you sure you want to delete this category?</p>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9 fw-bold">@Model.Name</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
